@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "test": "node tests/editor.test.mjs",
+    "test": "node tests/startup.test.mjs && node tests/editor.test.mjs",
     "build": "node tools/build-compact.mjs"
   },
   "devDependencies": {

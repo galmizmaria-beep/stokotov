@@ -10,6 +10,8 @@ const virtualConsole=new VirtualConsole();virtualConsole.on('jsdomError',e=>fail
 function bootstrap(window){window.HTMLMediaElement.prototype.play=function(){return Promise.resolve();};window.HTMLMediaElement.prototype.pause=function(){};window.matchMedia=()=>({matches:true});window.confirm=()=>true;window.HTMLElement.prototype.scrollIntoView=function(){};window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};window.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new window.Event('close'));};window.document.execCommand=()=>true;}
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://example.test/editor/',virtualConsole,beforeParse:bootstrap});
 const w=dom.window,d=w.document,run=s=>w.eval(s);let passed=0;
+// Startup behavior is covered in startup.test.mjs; isolate the existing editor checks.
+await new Promise(resolve=>setTimeout(resolve,0));run('startupResolved=true;$("#startup-dialog").close();');
 async function test(name,fn){try{await fn();passed++;console.log('✓ '+name);}catch(e){console.error('FAIL: '+name);throw e;}}
 function click(node){assert.ok(node,'Missing control');node.click();}
 function makeValid(){run(`project=initialProject();project.questions.forEach((q,i)=>{q.text='Вопрос '+(i+1);q.answers=[{text:'Да',correct:true},{text:'Нет',correct:false}];});selected=project.characters[0].id;selectedQuestion=project.questions[0].id;baseline=clone(project);previewMode='scene';renderPanel();renderPreview();`);}
